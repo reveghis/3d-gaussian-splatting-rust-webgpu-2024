@@ -1,0 +1,42 @@
+[package]
+resolver = "2"
+name = "projetLong3DGaussianSplatting"
+version = "0.0.1"
+authors = ["Ghislain Réveiller & Clémentine Grethen"]
+description = "A gaussian splat render engine"
+repository = "https://github.com/Roropey/Projet_long_3DGS_Rust_WebGPU/tree/master"
+edition = "2018"
+
+[dependencies]
+wgpu = "0.17.0"
+geometric_algebra = "0.3.0"
+bytemuck = "1.5"
+image = { version = "0.24.8", default-features = false, features = ["jpeg"] }
+oneshot = "0.1.6"  # One-shot send/receive channel
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+futures = "0.3"
+once_cell = "1.8.0"
+nalgebra = "0.29"
+
+### Showcase Example ###
+
+[dev-dependencies]
+winit = "0.28.7"
+log = "0.4"
+
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Oz", "--enable-mutable-globals"]
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+async-executor = "1.0"
+pollster = "0.2"
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+web-sys = "0.3.64"
+js-sys = "0.3.64"
+wasm-bindgen = "0.2.87"
+wasm-bindgen-futures = "0.4.36"
+console_error_panic_hook = "0.1.7"
+console_log = "0.1.2"
